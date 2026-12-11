@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Lu Analytics – fertig</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f6f6f4; color: #1d1d1b; margin: 0; display: flex; min-height: 100vh; align-items: center; justify-content: center; }
+  main { background: #fff; max-width: 440px; margin: 24px; padding: 32px 28px; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  p { line-height: 1.5; margin: 0 0 16px; }
+  button { font: inherit; font-weight: 600; background: #1d1d1b; color: #fff; border: 0; border-radius: 10px; padding: 12px 18px; width: 100%; cursor: pointer; }
+  .ok { color: #2d7a3e; font-weight: 600; min-height: 1.5em; margin-top: 12px; }
+  .err { color: #a33; }
+  small { color: #777; display: block; margin-top: 20px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Fertig, danke!</h1>
+  <p id="text">Bitte kopiere jetzt die komplette Adresse dieser Seite und schick sie Lucio per WhatsApp.</p>
+  <button id="copy" type="button">Adresse kopieren</button>
+  <p class="ok" id="status" aria-live="polite"></p>
+  <small>Diese Seite speichert und sendet nichts. Der Code in der Adresse gilt nur einmal und nur kurz.</small>
+</main>
+<script>
+  var params = new URLSearchParams(location.search);
+  if (params.get("error")) {
+    document.getElementById("title").textContent = "Nicht freigegeben";
+    document.getElementById("text").textContent = "Die Freigabe wurde abgebrochen oder abgelehnt. Kein Problem – schick Lucio trotzdem kurz die Adresse dieser Seite, dann schauen wir, woran es lag.";
+    document.getElementById("text").className = "err";
+  }
+  document.getElementById("copy").addEventListener("click", function () {
+    var s = document.getElementById("status");
+    navigator.clipboard.writeText(location.href).then(function () {
+      s.textContent = "Kopiert. Jetzt einfach in WhatsApp einfügen.";
+    }, function () {
+      s.textContent = "Kopieren hat nicht geklappt – bitte die Adresse oben im Browser markieren und kopieren.";
+    });
+  });
+</script>
+</body>
+</html>
